@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ethereum at a Glance</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-4%20-4%2032%2032%22%3E%3Crect%20x%3D%22-4%22%20y%3D%22-4%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%234fb3e8%22/%3E%3Cpath%20fill%3D%22%2310223a%22%20d%3D%22M11.944%2017.97L4.58%2013.62%2011.943%2024l7.37-10.38-7.372%204.35h.003zM12.056%200L4.69%2012.223l7.365%204.354%207.365-4.35L12.056%200z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf3fb);--soft:light-dark(#4a5b70,#a9bccf);--line:light-dark(#d3dde6,#26394f);--band:light-dark(#4fb3e8,#12466a);--hot:light-dark(#b84300,#ff9a52);--link:light-dark(#075f94,#7cc9f2)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.2;margin-bottom:6px}
+.num{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:600;line-height:1.05}
+.soft{color:var(--soft);font-size:14px}a{color:var(--link)}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:#10223a;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+
+.top{background:var(--band)}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.head h1{font-size:22px;display:flex;align-items:center;gap:10px}.head h1 svg{width:40px;height:40px;flex:none;fill:currentColor}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px;align-items:end;margin-top:24px}
+#usd{font-size:clamp(52px,8vw,88px)}
+#krw{font-size:26px;margin-top:8px}
+.facts{margin-top:14px;font-weight:700}
+#chart{display:block;width:100%;height:260px}
+#chart text{font:13px "Noto Sans KR",sans-serif;fill:var(--ink)}
+
+.rows{margin-top:18px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,2fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.row h3{font-size:17px}.row .num{font-size:32px}
+.chg{font-size:14px;font-weight:700}.down{color:var(--hot)}
+
+.now{display:grid;grid-template-columns:5em minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.6fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.now h3{font-size:17px}.tag{font-weight:700;font-size:14px;text-align:center;padding:4px 0;border-radius:6px;border:2px solid var(--ink)}
+.tag.good{background:var(--ink);color:var(--bg)}.tag.bad{background:var(--hot);border-color:var(--hot);color:var(--bg)}
+#sum{font-size:20px;font-weight:700}
+
+.sites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:18px}
+.sites a{font-size:19px;font-weight:700;display:inline-block;min-height:44px;line-height:44px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:760px){.head{flex-wrap:nowrap}.head h1{font-size:18px;gap:6px;line-height:1.2}.head h1 svg{width:32px;height:32px}.head button{flex:none;padding:0 14px}.hero{grid-template-columns:minmax(0,1fr)}.sites{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) auto}.row>p{grid-column:1/-1}.now{grid-template-columns:5em minmax(0,1fr);gap:4px 14px}.now>p{grid-column:2}#chart{height:210px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <div class="head"><h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35h.003zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z"/></svg>Ethereum at a Glance</h1><button id="reload" type="button">새로고침</button></div>
+  <div class="hero">
+    <div>
+      <p id="usd" class="num"></p>
+      <p id="krw" class="num"></p>
+      <p id="facts" class="facts"></p>
+      <p id="status" role="status" style="margin-top:14px;font-size:14px"></p>
+    </div>
+    <svg id="chart" role="img" aria-label="최근 90일 이더리움 가격 차트"></svg>
+  </div>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+  <h2>지금 체인 상황</h2>
+  <p id="sum"></p>
+  <p class="soft">각 지표를 단순하게 나눈 것이라 개수가 많다고 가격이 그쪽으로 움직이지는 않습니다. 몇 주간의 방향을 함께 보세요.</p>
+  <div id="now" class="rows"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>자동으로 불러오는 지표</h2>
+  <p class="soft">가격과 가스비는 1분마다, 나머지는 30분마다 새로 불러옵니다.</p>
+  <div id="rows" class="rows"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>직접 볼 수 있는 무료 사이트</h2>
+  <div class="sites">
+    <div><a href="https://etherscan.io/" target="_blank" rel="noopener">Etherscan</a><p class="soft">개별 거래, 지갑 잔액, 가스비</p></div>
+    <div><a href="https://defillama.com/chain/ethereum" target="_blank" rel="noopener">DefiLlama</a><p class="soft">예치금, 스테이블코인, 자금 이동</p></div>
+    <div><a href="https://www.validatorqueue.com/" target="_blank" rel="noopener">Validator Queue</a><p class="soft">스테이킹 출금과 예치 대기량</p></div>
+    <div><a href="https://cryptoquant.com/" target="_blank" rel="noopener">CryptoQuant</a><p class="soft">거래소 입출금 흐름 (일부 유료)</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in soft">
+  <p>참고 자료이며 매수·매도 신호가 아닙니다. 거래소 입금이나 스테이킹 출금이 반드시 매도로 이어지지는 않습니다.</p>
+  <p>데이터: DefiLlama(가격·체인 지표), PublicNode(가스비), <a href="https://coinmetrics.io/">Coin Metrics</a>(거래소 보유량·총발행량), <a href="https://www.growthepie.com/">growthepie</a>(활성 주소), <a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>(환율, 하루 한 번 갱신). 원화 가격은 환율로 계산한 값이라 업비트·빗썸 시세와 다를 수 있습니다.</p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+// 인터넷 연결이 안 될 때 보여줄 저장된 값 (2026년 12월 25일)
+const T0 = 1790437120, STEP = 259200;
+const data = {
+  eth: 1569.87, btc: 49325.47, krw: 1338.19, day: null,
+  prices: [2693,2681.1,2695.9,2702,2449,2510.4,2435.7,2411.8,2430.2,2398.8,2336.9,2362.9,2269,2437.1,2238.6,2039.2,1916.4,1803.7,1774.9,1714.8,1650.3,1643.5,1695.2,1559.6,1479.7,1458.7,1483.4,1315.6,1564.1,1474.5,1569.9].map((p, i) => [T0 + i * STEP, p]),
+  tvl: [33.241e9, null], stable: [130.079e9, 2.08], fees: [162444, null], dex: [1.032e9, -14.43], gas: [0.052, null],
+  exch: 806377, supply: 84427, active: [460212, -32]   // 30일 변화 (12월 24일 자료)
+};
+const live = {};                       // 어떤 값이 실시간으로 들어왔는지 기록
+
+const metrics = [
+  ['stable', '스테이블코인 규모', '30일', '체인에 있는 달러 코인입니다. 늘면 이더리움이나 앱에 쓰일 수 있는 자금이 늘었다는 뜻입니다.'],
+  ['tvl', '앱에 맡긴 돈 (TVL)', '30일', '금융 앱에 예치된 금액입니다. 달러로 계산하므로 ETH 가격이 떨어지면 함께 줄어듭니다.'],
+  ['dex', '하루 코인 교환량 (DEX)', '주간', '체인 안에서 직접 교환된 금액입니다. 급증은 관심이 커졌다는 뜻이며, 급락장에도 늘어납니다.'],
+  ['fees', '하루 수수료', '주간 평균 대비', '사용자가 낸 수수료입니다. 많을수록 소각되는 ETH가 늘어 공급 증가를 줄입니다.'],
+  ['gas', '가스비', '', '지금 거래할 때 내는 수수료 단가입니다. 낮으면 한산하고, 갑자기 오르면 거래가 몰린 것입니다.']
+];
+
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const usd = n => n >= 1e8 ? '$' + (n / 1e8).toLocaleString('ko-KR', {maximumFractionDigits: n >= 1e10 ? 0 : 1}) + '억'
+                          : '$' + (n / 1e4).toLocaleString('ko-KR', {maximumFractionDigits: 1}) + '만';
+const pct = n => (n > 0 ? '+' : '') + n.toFixed(1) + '%';
+const change = (now, old) => old ? (now / old - 1) * 100 : null;
+
+async function get(url, options) {
+  const r = await fetch(url, {...options, signal: AbortSignal.timeout(20000)});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+// 각각 따로 불러와서, 한 곳이 고장 나도 나머지는 계속 보이게 합니다
+const quick = {
+  async price() {
+    const c = (await get('https://coins.llama.fi/prices/current/coingecko:ethereum,coingecko:bitcoin')).coins;
+    const e = c['coingecko:ethereum'].price, b = c['coingecko:bitcoin'].price;
+    if (!(e > 0 && b > 0)) throw new Error('price');
+    data.eth = e; data.btc = b;
+  },
+  async gas() {
+    const r = await get('https://ethereum-rpc.publicnode.com', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{"jsonrpc":"2.0","id":1,"method":"eth_gasPrice","params":[]}'});
+    const g = parseInt(r.result, 16) / 1e9;
+    if (!(g >= 0)) throw new Error('gas');
+    data.gas = [g, null];
+  }
+};
+const slow = {
+  async chart() {
+    const p = (await get('https://coins.llama.fi/chart/coingecko:ethereum?span=91&period=1d&searchWidth=600')).coins['coingecko:ethereum'].prices.map(x => [x.timestamp, x.price]);
+    if (p.length < 2) throw new Error('chart');
+    data.prices = p;
+  },
+  async coinmetrics() {               // 거래소 보유량과 총발행량, 하루 한 번 갱신
+    const a = (await get('https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=eth&metrics=SplyCur,SplyExNtv&frequency=1d&page_size=33&paging_from=end')).data;
+    const diff = key => { const v = a.filter(x => x[key] != null).slice(-31).map(x => +x[key]); if (v.length < 31) throw new Error(key); return Math.round(v.at(-1) - v[0]); };
+    const e = diff('SplyExNtv'), t = diff('SplyCur');
+    data.exch = e; data.supply = t;
+  },
+  async active() {                     // 하루 숫자는 들쭉날쭉해서 7일 평균끼리 비교
+    const a = (await get('https://api.growthepie.com/v1/metrics/chains/ethereum/daa.json')).details.timeseries.daily.data.map(x => x[1]);
+    if (a.length < 37) throw new Error('active');
+    const avg = b => b.reduce((x, y) => x + y, 0) / b.length;
+    const now = avg(a.slice(-7)); data.active = [now, change(now, avg(a.slice(-37, -30)))];
+  },
+  async krw() {
+    const k = (await get('https://open.er-api.com/v6/latest/USD')).rates.KRW;
+    if (!(k > 0)) throw new Error('krw');
+    data.krw = k;
+  },
+  async tvl() {
+    const a = await get('https://api.llama.fi/v2/historicalChainTvl/Ethereum');
+    const n = a.at(-1).tvl; data.tvl = [n, change(n, a.at(-31).tvl)];
+  },
+  async stable() {
+    const a = await get('https://stablecoins.llama.fi/stablecoincharts/Ethereum');
+    const v = x => x.totalCirculatingUSD.peggedUSD;
+    data.stable = [v(a.at(-1)), change(v(a.at(-1)), v(a.at(-31)))];
+  },
+  async fees() {
+    const r = await get('https://api.llama.fi/summary/fees/ethereum?dataType=dailyFees');
+    data.fees = [+r.total24h, change(r.total24h, r.total7d / 7)];
+  },
+  async dex() {
+    const r = await get('https://api.llama.fi/overview/dexs/Ethereum?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true');
+    data.dex = [+r.total24h, r.change_7dover7d ?? null];
+  }
+};
+
+async function run(jobs) {
+  await Promise.all(Object.entries(jobs).map(async ([k, f]) => {
+    try { await f(); live[k] = new Date(); } catch (e) { console.warn('불러오기 실패:', k, e); }
+    show();
+  }));
+}
+
+function show() {
+  $('usd').textContent = '$' + data.eth.toLocaleString('en-US', {maximumFractionDigits: 0});
+  $('krw').textContent = '약 ' + won(data.eth * data.krw);
+  // 24시간 전에 가장 가까운 가격과 비교
+  let day = null;
+  if (live.price && live.chart) {
+    const ago = Date.now() / 1000 - 86400;
+    const near = data.prices.reduce((a, b) => Math.abs(b[0] - ago) < Math.abs(a[0] - ago) ? b : a);
+    if (Math.abs(near[0] - ago) < 10800) day = change(data.eth, near[1]);
+  }
+  $('facts').textContent = [day === null ? '' : '하루 ' + pct(day), '비트코인 대비 ' + (data.eth / data.btc).toFixed(4)].filter(Boolean).join(' · ');
+
+  const all = [...Object.keys(quick), ...Object.keys(slow)], ok = all.filter(k => live[k]).length;
+  $('status').textContent = !ok ? '저장된 값입니다 (2026년 12월 25일). 실시간 값을 불러오지 못했습니다.'
+    : (live.price ? '가격 갱신 ' + live.price.toLocaleTimeString('ko-KR') : '가격은 저장된 값 (2026년 12월 25일)') + (ok < all.length ? ` · ${all.length}개 중 ${ok}개만 연결됨` : '');
+
+  $('rows').innerHTML = metrics.map(([k, name, span, help]) => {
+    const [v, c] = data[k];
+    const text = k === 'gas' ? v.toFixed(v < 1 ? 3 : 1) + ' Gwei' : usd(v);
+    return `<div class="row"><div><h3>${name}</h3>${live[k] ? '' : '<span class="soft">12월 25일 저장 값</span>'}</div>
+      <div><div class="num">${text}</div>${c === null ? '' : `<span class="chg ${c < 0 ? 'down' : ''}">${span} ${pct(+c)}</span>`}</div>
+      <p class="soft">${help}</p></div>`;
+  }).join('');
+  showNow();
+  draw();
+}
+
+// 지금 체인 상황: [판정, 이름, 상태, 의미, 기준]
+function showNow() {
+  const n = x => Math.abs(x).toLocaleString('ko-KR') + ' ETH';
+  const good = '긍정적', bad = '부정적', mid = '중립';
+  const auto = (k, day = '12월 25일') => live[k] ? '자동 갱신' : day + ' 저장 값';
+  const ex = data.exch, sp = data.supply, [ac, acp] = data.active;
+  const st = data.stable[1], g = data.gas[0];
+  const list = [
+    [ex > 0 ? bad : ex < 0 ? good : mid, '거래소 보유량', ex ? `30일 동안 ${n(ex)} ${ex > 0 ? '증가' : '감소'}` : '30일 동안 변화 없음',
+      ex > 0 ? '팔 준비를 하는 물량일 수 있습니다.' : ex < 0 ? '당장 팔 수 있는 물량이 줄었습니다.' : '뚜렷한 방향이 없습니다.', auto('coinmetrics', '12월 24일')],
+    [st > 1 ? good : st < -1 ? bad : mid, '스테이블코인', `30일 ${pct(st)}`,
+      st > 1 ? '체인에 쓸 수 있는 자금이 늘었습니다.' : st < -1 ? '체인에 쓸 수 있는 자금이 줄었습니다.' : '1% 안쪽이라 큰 변화가 없습니다.', auto('stable')],
+    [mid, '가스비', g.toFixed(g < 1 ? 3 : 1) + ' Gwei', '낮으면 쓰기엔 싸지만 소각되는 ETH가 적습니다.', auto('gas')],
+    [sp > 0 ? bad : sp < 0 ? good : mid, '총발행량', sp ? `30일 동안 ${n(sp)} ${sp > 0 ? '증가' : '감소'}` : '30일 동안 변화 없음',
+      sp > 0 ? '새로 생기는 양이 소각되는 양보다 많습니다.' : sp < 0 ? '소각되는 양이 새로 생기는 양보다 많습니다.' : '생기는 양과 소각되는 양이 같습니다.', auto('coinmetrics', '12월 24일')],
+    [acp > 10 ? good : acp < -10 ? bad : mid, '활성 주소', `하루 약 ${(ac / 1e4).toFixed(0)}만 개, 30일 전보다 ${pct(acp)}`,
+      acp > 10 ? '쓰는 사람이 뚜렷하게 늘었습니다.' : acp < -10 ? '쓰는 사람이 뚜렷하게 줄었습니다.' : '10% 안쪽이라 큰 변화가 없습니다.', auto('active', '12월 24일')],
+  ];
+  const count = t => list.filter(x => x[0] === t).length;
+  $('sum').textContent = `부정적 ${count(bad)}개, 긍정적 ${count(good)}개, 중립 ${count(mid)}개`;
+  $('now').innerHTML = list.map(([t, name, state, why, base]) => `<div class="now"><span class="tag ${t === good ? 'good' : t === bad ? 'bad' : ''}">${t}</span>
+    <h3>${name}</h3><p>${state}</p><p class="soft">${why}<br>${base}</p></div>`).join('');
+}
+
+function draw() {
+  const s = $('chart'), W = s.clientWidth, H = s.clientHeight, P = data.prices;
+  if (!W) return;
+  const v = P.map(p => p[1]), hi = Math.max(...v), lo = Math.min(...v), t0 = P[0][0], t1 = P.at(-1)[0];
+  const x = t => 4 + (t - t0) / (t1 - t0) * (W - 12), y = p => 30 + (hi - p) / ((hi - lo) || 1) * (H - 84);
+  const line = P.map(p => x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1)).join(' ');
+  const mark = (i, word, dy) => {
+    const X = x(P[i][0]), a = X < 70 ? 'start' : X > W - 70 ? 'end' : 'middle';
+    return `<circle cx="${X}" cy="${y(v[i])}" r="5" fill="var(--hot)"/><text x="${X}" y="${y(v[i]) + dy}" text-anchor="${a}" font-weight="700">${word} $${Math.round(v[i]).toLocaleString('en-US')}</text>`;
+  };
+  const d = t => new Date(t * 1000).toLocaleDateString('ko-KR', {month: 'long', day: 'numeric'});
+  s.innerHTML = `<polygon points="${x(t0)},${H - 26} ${line} ${x(t1)},${H - 26}" fill="var(--bg)" opacity=".3"/>
+    <polyline points="${line}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+    ${mark(v.indexOf(hi), '최고', -12)}${mark(v.indexOf(lo), '최저', 22)}
+    <text x="4" y="${H - 6}">${d(t0)}</text><text x="${W - 8}" y="${H - 6}" text-anchor="end">${d(t1)}</text>`;
+}
+
+$('reload').addEventListener('click', async () => {
+  const b = $('reload'); b.disabled = true; b.textContent = '불러오는 중';
+  await Promise.all([run(quick), run(slow)]);
+  b.disabled = false; b.textContent = '새로고침';
+});
+const ro = new ResizeObserver(draw); ro.observe($('chart'));
+show(); $('status').textContent = '실시간 값을 불러오는 중입니다.';
+run(quick); run(slow);
+setInterval(() => run(quick), 60000);
+setInterval(() => run(slow), 1800000);
+}
+</script>
+</body>
+</html>
